@@ -1,0 +1,6 @@
+# Dev-C++ / OpenGL (Windows)
+*.o
+*.obj
+*.exe
+*.layout
+Makefile.win

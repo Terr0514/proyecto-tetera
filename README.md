@@ -1,25 +1,56 @@
-# Tetera 3D (OpenGL / GLUT) 🫖
+# Tetera 3D (OpenGL / GLUT)
 
-Escena 3D interactiva construida con OpenGL y GLUT: una tetera con iluminación, menú contextual (clic derecho) para cambiar figura y tipo de sombreado, y control por teclado y mouse.
+Escena 3D interactiva construida con OpenGL y GLUT. Muestra una figura sólida (tetera, toro, cubo, esfera, cono, etc.) con iluminación, y permite cambiar la figura y el sombreado desde un menú contextual.
 
-## 🛠️ Tecnologías
-- C++ con **OpenGL** + **GLUT**
-- Proyecto original de **Dev-C++** (Windows) — se incluye el archivo `.dev`
+## Captura
 
-## ▶️ Compilar y ejecutar (Linux)
-Necesitas las cabeceras de freeglut:
+![Captura](docs/captura.png)
+
+## Funcionalidades
+
+- Dibujo de varias figuras sólidas: tetera, toro, cubo, esfera, cono.
+- Iluminación con luz ambiental, difusa y especular, y materiales configurables.
+- **Menú contextual** (clic derecho) para cambiar la figura y el tipo de sombreado (sólido / alámbrico).
+- Control por **teclado** (rotación, escala, alternar luz y movimiento) y por **mouse** (arrastrar para rotar).
+- Ejes de referencia.
+
+## Cómo funciona
+
+- `dibuja()` configura la cámara (`gluLookAt`, `gluPerspective`) y dibuja la figura actual.
+- `luces()` define la posición y los parámetros de la luz.
+- `crear_menu()` / `menu()` construyen el menú de GLUT con `glutCreateMenu`, `glutAddMenuEntry` y `glutAttachMenu`.
+- `tecladoNormal`, `tecladoEspecial` y `mouse` gestionan la interacción.
+
+## Estructura del proyecto
+
+```
+proyecto-tetera/
+├── main.cpp              # Todo el programa
+├── ProyectoTetera .dev   # Proyecto de Dev-C++ (Windows)
+└── ProyectoTetera .layout
+```
+
+## Requisitos
+
+- OpenGL + GLUT (freeglut)
+- Originalmente desarrollado en **Dev-C++** (Windows)
+
+## Compilar y ejecutar
+
+En Linux (con freeglut):
+
 ```bash
-# Fedora
-sudo dnf install freeglut-devel
-
+sudo dnf install freeglut-devel   # Fedora
 g++ main.cpp -o tetera -lglut -lGL -lGLU
 ./tetera
 ```
 
-En **Windows (Dev-C++)**: abre `ProyectoTetera .dev` y compila (enlaza `opengl32`, `freeglut`, `glu32`).
+En Windows: abrir `ProyectoTetera .dev` en Dev-C++ y compilar (enlaza `opengl32`, `freeglut`, `glu32`).
 
-## 📌 Estado
-✅ Compila y ejecuta en Linux con freeglut (originalmente desarrollado en Windows).
+## Estado
 
-## 👤 Autor
+Compila y ejecuta (probado en Linux con freeglut).
+
+## Autor
+
 Paco Woo — Práctica de la materia de **Graficación**.
